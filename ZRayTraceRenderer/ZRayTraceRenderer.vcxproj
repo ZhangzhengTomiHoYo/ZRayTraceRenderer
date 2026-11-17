@@ -167,6 +167,7 @@
   <ItemGroup>
     <ClInclude Include="Camera.h" />
     <ClInclude Include="Common.h" />
+    <ClInclude Include="D:\Edge Downloads\tiny_obj_loader.h" />
     <ClInclude Include="Disk.h" />
     <ClInclude Include="Light.h" />
     <ClInclude Include="Material.h" />
@@ -197,6 +198,13 @@
     <None Include="scenes\scene16_2.xml" />
     <None Include="scenes\scene17.xml" />
     <None Include="scenes\scene18.xml" />
+    <None Include="scenes\scene19_1.xml" />
+    <None Include="scenes\scene19_2.xml" />
+    <None Include="scenes\mesh\cube.obj" />
+    <None Include="scenes\mesh\lucy.obj" />
+    <None Include="scenes\mesh\spot.obj" />
+    <None Include="scenes\mesh\stanford-bunny.obj" />
+    <None Include="scenes\mesh\teapot.obj" />
     <None Include="scenes\texture\brick.png" />
     <None Include="scenes\texture\lady.png" />
     <None Include="scenes\texture\Metal058C_1K-PNG_Color.png" />

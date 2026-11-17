@@ -162,6 +162,27 @@
     <None Include="scenes\scene18.xml">
       <Filter>scenes</Filter>
     </None>
+    <None Include="scenes\scene19_1.xml">
+      <Filter>scenes</Filter>
+    </None>
+    <None Include="scenes\scene19_2.xml">
+      <Filter>scenes</Filter>
+    </None>
+    <None Include="scenes\mesh\cube.obj">
+      <Filter>scenes\mesh</Filter>
+    </None>
+    <None Include="scenes\mesh\lucy.obj">
+      <Filter>scenes\mesh</Filter>
+    </None>
+    <None Include="scenes\mesh\spot.obj">
+      <Filter>scenes\mesh</Filter>
+    </None>
+    <None Include="scenes\mesh\stanford-bunny.obj">
+      <Filter>scenes\mesh</Filter>
+    </None>
+    <None Include="scenes\mesh\teapot.obj">
+      <Filter>scenes\mesh</Filter>
+    </None>
     <None Include="scenes\texture\brick.png">
       <Filter>scenes\texture</Filter>
     </None>
