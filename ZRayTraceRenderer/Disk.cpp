@@ -41,6 +41,7 @@ bool Disk::Intersect(Ray& ray, Intersection& isect) const
 
 	isect.position = Vector3f(m_pSceneObejct->GetObejctToWorld() * Vector4f(p, 1.0));
 	isect.normal = glm::normalize(Vector3f(m_pSceneObejct->GetObejctToWorld() * Vector4f(0,0,1,0)));
+	isect.shadingNormal = isect.normal;
 	isect.t = t;
 
 	// dp/du

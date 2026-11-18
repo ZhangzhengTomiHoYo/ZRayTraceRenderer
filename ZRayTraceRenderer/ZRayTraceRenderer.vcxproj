@@ -167,7 +167,6 @@
   <ItemGroup>
     <ClInclude Include="Camera.h" />
     <ClInclude Include="Common.h" />
-    <ClInclude Include="D:\Edge Downloads\tiny_obj_loader.h" />
     <ClInclude Include="Disk.h" />
     <ClInclude Include="Light.h" />
     <ClInclude Include="Material.h" />
@@ -180,6 +179,7 @@
     <ClInclude Include="Sphere.h" />
     <ClInclude Include="stb_image.h" />
     <ClInclude Include="Texture.h" />
+    <ClInclude Include="tiny_obj_loader.h" />
     <ClInclude Include="tinyxml2.h" />
     <ClInclude Include="Triangle.h" />
   </ItemGroup>

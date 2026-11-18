@@ -30,6 +30,8 @@ public:
     // 缺少 Transform 的对象、缺少三个 Vertex 的三角形跳过。
     // 图元按 Sphere、Disk、Triangle 分组加载；自发光对象注册为面光源。
     // Vertex 可包含 x, y, z, u, v，旧场景缺省的 UV 为零。
+    // Mesh 从 XML 所在目录的 mesh 子目录加载 OBJ；读取失败时返回 false。
+    // OBJ 中的位置、UV、顶点法线用于创建三角形，材质仍由 XML 指定。
     bool LoadSceneObjects(Scene& scene) const;
 
     // 从 Lights 节点追加 DirectionalLight、PointLight 和 SpotLight。

@@ -1,6 +1,6 @@
 #include "Triangle.h"
 
-Triangle::Triangle(SceneObject* pSceneObject, const Vector3f postions[], const Vector2f uvs[]) : Primitive(pSceneObject)
+Triangle::Triangle(SceneObject* pSceneObject, const Vector3f postions[], const Vector2f uvs[], const Vector3f normals[]) : Primitive(pSceneObject)
 {
 	Matrix4x4 worldMatrix = pSceneObject->GetObejctToWorld();
 
@@ -13,7 +13,7 @@ Triangle::Triangle(SceneObject* pSceneObject, const Vector3f postions[], const V
 
 	Vector3f edge1 = mPositions[1] - mPositions[0];
 	Vector3f edge2 = mPositions[2] - mPositions[1];
-	mNormal = glm::normalize(glm::cross(edge1, edge2));
+	mNormal = glm::normalize(glm::cross(edge1, edge2));   // 计算面法线
 	mArea = 0.5f * glm::length(glm::cross(edge1, edge2));
 
 	// 求 dp/du
@@ -31,6 +31,20 @@ Triangle::Triangle(SceneObject* pSceneObject, const Vector3f postions[], const V
 	{
 		mTangent = (dv2 * edge1 - dv1 * edge2) / det;
 		mTangent = glm::normalize(mTangent);
+	}
+
+	for (int i = 0; i < 3; i++)
+	{
+		// 用户传入的法线可能是0向量 不合法
+		if (glm::dot(normals[i], normals[i]) < 1e-8f)
+		{
+			// 则使用面法线
+			mNormals[i] = mNormal;
+		}
+		else
+		{
+			mNormals[i] = glm::normalize(Vector3f(worldMatrix * Vector4f(normals[i], 0.0f)));
+		}
 	}
 }
 
@@ -77,7 +91,8 @@ bool Triangle::Intersect(Ray& ray, Intersection& isect) const
 	}
 
 	isect.position = ray.o + t * ray.d;
-	isect.normal = mNormal;
+	isect.normal = mNormal;  // 交点法线
+	isect.shadingNormal = glm::normalize(b0 * mNormals[0] + b1 * mNormals[1] + b2 * mNormals[2]);
 	isect.tangent = mTangent;            // 交点出的切线方向
 	isect.uv = b0 * mTexCoords[0] + b1 * mTexCoords[1] + b2 * mTexCoords[2];
 	isect.t = t;

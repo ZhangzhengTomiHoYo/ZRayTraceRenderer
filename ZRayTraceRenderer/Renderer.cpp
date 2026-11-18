@@ -132,9 +132,9 @@ Color Renderer::GetRadiance(Ray& ray, int depth, bool bPrevIsSpecular)
 
     Color Lo(0, 0, 0);
 
-    Matrix3x3 TBN = makeCoordinateSystem(isect.normal, isect.tangent);
+    Matrix3x3 TBN = makeCoordinateSystem(isect.shadingNormal, isect.tangent);
 
-    Vector3f shadingNormal = isect.normal;
+    Vector3f shadingNormal = isect.shadingNormal;
     if (pMaterial->GetNormalMap())
     {
         float bumpScale = pMaterial->GetBumpScale();
@@ -304,7 +304,7 @@ Color Renderer::GetRadiance(Ray& ray, int depth, bool bPrevIsSpecular)
 Color Renderer::RenderPixel(int x, int y)
 {
     // SSAA
-    static const int N = 10;
+    static const int N = 1;
     Color resultColor{ 0,0,0 };
     for (size_t i = 0; i < N; i++)
     {
