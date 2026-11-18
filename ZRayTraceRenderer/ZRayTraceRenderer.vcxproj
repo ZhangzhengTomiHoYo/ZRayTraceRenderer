@@ -200,11 +200,17 @@
     <None Include="scenes\scene18.xml" />
     <None Include="scenes\scene19_1.xml" />
     <None Include="scenes\scene19_2.xml" />
+    <None Include="scenes\scene_profiler.xml" />
     <None Include="scenes\mesh\cube.obj" />
     <None Include="scenes\mesh\lucy.obj" />
     <None Include="scenes\mesh\spot.obj" />
     <None Include="scenes\mesh\stanford-bunny.obj" />
     <None Include="scenes\mesh\teapot.obj" />
+    <None Include="scenes\mesh\yunjin\body.obj" />
+    <None Include="scenes\mesh\yunjin\face.obj" />
+    <None Include="scenes\mesh\yunjin\hair.obj" />
+    <None Include="scenes\mesh\yunjin\credit.txt" />
+    <None Include="scenes\mesh\yunjin\README.md" />
     <None Include="scenes\texture\brick.png" />
     <None Include="scenes\texture\lady.png" />
     <None Include="scenes\texture\Metal058C_1K-PNG_Color.png" />
@@ -223,6 +229,9 @@
     <None Include="scenes\texture\WoodFloor069_1K-PNG_Color.png" />
     <None Include="scenes\texture\WoodFloor069_1K-PNG_NormalDX.png" />
     <None Include="scenes\texture\WoodFloor069_1K-PNG_Roughness.png" />
+    <None Include="scenes\texture\yunjin\body_diffuse.png" />
+    <None Include="scenes\texture\yunjin\face_diffuse.png" />
+    <None Include="scenes\texture\yunjin\hair_diffuse.png" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

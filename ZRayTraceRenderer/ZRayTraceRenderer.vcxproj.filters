@@ -16,6 +16,12 @@
     <Filter Include="scenes\mesh">
       <UniqueIdentifier>{cc56a308-108a-4c87-9b27-5cc7e18e3008}</UniqueIdentifier>
     </Filter>
+    <Filter Include="scenes\mesh\yunjin">
+      <UniqueIdentifier>{A4BFC676-45EE-4845-9510-A48AA4CFE169}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="scenes\texture\yunjin">
+      <UniqueIdentifier>{13DFD985-6129-4BB7-AFAD-8BD84068039A}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="main.cpp">
@@ -171,6 +177,9 @@
     <None Include="scenes\scene19_2.xml">
       <Filter>scenes</Filter>
     </None>
+    <None Include="scenes\scene_profiler.xml">
+      <Filter>scenes</Filter>
+    </None>
     <None Include="scenes\mesh\cube.obj">
       <Filter>scenes\mesh</Filter>
     </None>
@@ -185,6 +194,21 @@
     </None>
     <None Include="scenes\mesh\teapot.obj">
       <Filter>scenes\mesh</Filter>
+    </None>
+    <None Include="scenes\mesh\yunjin\body.obj">
+      <Filter>scenes\mesh\yunjin</Filter>
+    </None>
+    <None Include="scenes\mesh\yunjin\face.obj">
+      <Filter>scenes\mesh\yunjin</Filter>
+    </None>
+    <None Include="scenes\mesh\yunjin\hair.obj">
+      <Filter>scenes\mesh\yunjin</Filter>
+    </None>
+    <None Include="scenes\mesh\yunjin\credit.txt">
+      <Filter>scenes\mesh\yunjin</Filter>
+    </None>
+    <None Include="scenes\mesh\yunjin\README.md">
+      <Filter>scenes\mesh\yunjin</Filter>
     </None>
     <None Include="scenes\texture\brick.png">
       <Filter>scenes\texture</Filter>
@@ -239,6 +263,15 @@
     </None>
     <None Include="scenes\texture\WoodFloor069_1K-PNG_Roughness.png">
       <Filter>scenes\texture</Filter>
+    </None>
+    <None Include="scenes\texture\yunjin\body_diffuse.png">
+      <Filter>scenes\texture\yunjin</Filter>
+    </None>
+    <None Include="scenes\texture\yunjin\face_diffuse.png">
+      <Filter>scenes\texture\yunjin</Filter>
+    </None>
+    <None Include="scenes\texture\yunjin\hair_diffuse.png">
+      <Filter>scenes\texture\yunjin</Filter>
     </None>
   </ItemGroup>
 </Project>

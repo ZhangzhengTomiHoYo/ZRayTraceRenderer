@@ -1,0 +1,233 @@
+<Scene>
+	<Camera>
+		<Position>0, 0.64, -2.58</Position>
+		<Target>0, 0.61, 3</Target>
+		<Up>0, 1, 0</Up>
+		<NearZ>0.1</NearZ>
+		<FarZ>1000</FarZ>
+		<Fov>45</Fov>
+	</Camera>
+	
+	<Materials>
+		<Material>
+			<Name>M_Lambert_Red</Name>
+			<Type>Lambert</Type>
+			<Albedo>1.0, 0.3, 0.3</Albedo>
+		</Material>
+		<Material>
+			<Name>M_Lambert_Blue</Name>
+			<Type>Lambert</Type>
+			<Albedo>0.3, 0.3, 1.0</Albedo>
+		</Material>
+		<Material>
+			<Name>M_Lambert_Gray</Name>
+			<Type>Lambert</Type>
+			<Albedo>0.8, 0.8, 0.8</Albedo>
+		</Material>
+		<Material>
+			<Name>M_CookTorrance_Tile</Name>
+			<Type>CookTorrance</Type>
+			<Albedo>1, 1, 1</Albedo>
+			<AlbedoMap>Tiles133D_1K-PNG_Color.png</AlbedoMap>
+			<Roughness>1</Roughness>
+			<RoughnessMap>Tiles133D_1K-PNG_Roughness.png</RoughnessMap>
+			<Metallic>0</Metallic>
+			<NormalMap>Tiles133D_1K-PNG_NormalDX.png</NormalMap>
+			<BumpScale>1</BumpScale>
+		</Material>
+		<Material>
+			<Name>M_Yunjin_Body</Name>
+			<Type>Lambert</Type>
+			<Albedo>0.8, 0.8, 0.8</Albedo>
+			<AlbedoMap>yunjin/body_diffuse.png</AlbedoMap>
+		</Material>
+		<Material>
+			<Name>M_Yunjin_Face</Name>
+			<Type>Lambert</Type>
+			<Albedo>0.8, 0.8, 0.8</Albedo>
+			<AlbedoMap>yunjin/face_diffuse.png</AlbedoMap>
+		</Material>
+		<Material>
+			<Name>M_Yunjin_Hair</Name>
+			<Type>Lambert</Type>
+			<Albedo>0.8, 0.8, 0.8</Albedo>
+			<AlbedoMap>yunjin/hair_diffuse.png</AlbedoMap>
+		</Material>
+	</Materials>
+
+	<SceneObjects>
+		<!-- Area Light -->
+		<SceneObject>
+			<Transform>
+				<Position>0, 1.499, 0</Position>
+				<Rotation>90, 0, 0</Rotation>
+				<Scale>1</Scale>
+			</Transform>
+			<Material>M_Lambert_Gray</Material>
+			<Primitives>
+				<Triangle>
+					<Vertex>-0.4, -0.3, 0, 0, 1</Vertex>
+					<Vertex>0.4, -0.3, 0, 1, 1</Vertex>
+					<Vertex>0.4, 0.3, 0, 1, 0</Vertex>
+				</Triangle>
+				<Triangle>
+					<Vertex>-0.4, -0.3, 0, 0, 1</Vertex>
+					<Vertex>0.4, 0.3, 0, 1, 0</Vertex>
+					<Vertex>-0.4, 0.3, 0, 0, 0</Vertex>
+				</Triangle>
+			</Primitives>
+			<Emissive>10, 10, 10</Emissive>
+		</SceneObject>
+		
+		<!-- Yun Jin：三个部件共享变换，按材质分别绑定身体、脸部和头发贴图。 -->
+		<!-- 模型高约 1.2，脚底落在地面，X/Z 居中，正面朝向摄像机。 -->
+		<SceneObject>
+			<Transform>
+				<Position>0, 0.006103077, -0.020400994</Position>
+				<Rotation>0, 180, 0</Rotation>
+				<Scale>0.0583640524</Scale>
+			</Transform>
+			<Material>M_Yunjin_Body</Material>
+			<Mesh>yunjin/body.obj</Mesh>
+		</SceneObject>
+		<SceneObject>
+			<Transform>
+				<Position>0, 0.006103077, -0.020400994</Position>
+				<Rotation>0, 180, 0</Rotation>
+				<Scale>0.0583640524</Scale>
+			</Transform>
+			<Material>M_Yunjin_Face</Material>
+			<Mesh>yunjin/face.obj</Mesh>
+		</SceneObject>
+		<SceneObject>
+			<Transform>
+				<Position>0, 0.006103077, -0.020400994</Position>
+				<Rotation>0, 180, 0</Rotation>
+				<Scale>0.0583640524</Scale>
+			</Transform>
+			<Material>M_Yunjin_Hair</Material>
+			<Mesh>yunjin/hair.obj</Mesh>
+		</SceneObject>
+
+		<!-- ground -->
+		<SceneObject>
+			<Transform>
+				<Position>0, 0, 0</Position>
+				<Rotation>-90, 0, 0</Rotation>
+				<Scale>1</Scale>
+			</Transform>
+			<Material>M_CookTorrance_Tile</Material>
+			<Primitives>
+				<Triangle>
+					<Vertex>-1, -1, 0, 0, 1</Vertex>
+					<Vertex>1, -1, 0, 1, 1</Vertex>
+					<Vertex>1, 1, 0, 1, 0</Vertex>
+				</Triangle>
+				<Triangle>
+					<Vertex>-1, -1, 0, 0, 1</Vertex>
+					<Vertex>1, 1, 0, 1, 0</Vertex>
+					<Vertex>-1, 1, 0, 0, 0</Vertex>
+				</Triangle>
+			</Primitives>
+		</SceneObject>
+
+		<!-- ceiling -->
+		<SceneObject>
+			<Transform>
+				<Position>0, 1.5, 0</Position>
+				<Rotation>90, 0, 0</Rotation>
+				<Scale>1</Scale>
+			</Transform>
+			<Material>M_CookTorrance_Tile</Material>
+			<Primitives>
+				<Triangle>
+					<Vertex>-1, -1, 0, 0, 1</Vertex>
+					<Vertex>1, -1, 0, 1, 1</Vertex>
+					<Vertex>1, 1, 0, 1, 0</Vertex>
+				</Triangle>
+				<Triangle>
+					<Vertex>-1, -1, 0, 0, 1</Vertex>
+					<Vertex>1, 1, 0, 1, 0</Vertex>
+					<Vertex>-1, 1, 0, 0, 0</Vertex>
+				</Triangle>
+			</Primitives>
+		</SceneObject>
+
+		<!-- left wall -->
+		<SceneObject>
+			<Transform>
+				<Position>-1, 0.75, 0</Position>
+				<Rotation>0, 90, 0</Rotation>
+				<Scale>1</Scale>
+			</Transform>
+			<Material>M_Lambert_Red</Material>
+			<Primitives>
+				<Triangle>
+					<Vertex>-1, -0.75, 0, 0, 1</Vertex>
+					<Vertex>1, -0.75, 0, 1, 1</Vertex>
+					<Vertex>1, 0.75, 0, 1, 0</Vertex>
+				</Triangle>
+				<Triangle>
+					<Vertex>-1, -0.75, 0, 0, 1</Vertex>
+					<Vertex>1, 0.75, 0, 1, 0</Vertex>
+					<Vertex>-1, 0.75, 0, 0, 0</Vertex>
+				</Triangle>
+			</Primitives>
+		</SceneObject>
+
+		<!-- right wall -->
+		<SceneObject>
+			<Transform>
+				<Position>1, 0.75, 0</Position>
+				<Rotation>0, -90, 0</Rotation>
+				<Scale>1</Scale>
+			</Transform>
+			<Material>M_Lambert_Blue</Material>
+			<Primitives>
+				<Triangle>
+					<Vertex>-1, -0.75, 0, 0, 1</Vertex>
+					<Vertex>1, -0.75, 0, 1, 1</Vertex>
+					<Vertex>1, 0.75, 0, 1, 0</Vertex>
+				</Triangle>
+				<Triangle>
+					<Vertex>-1, -0.75, 0, 0, 1</Vertex>
+					<Vertex>1, 0.75, 0, 1, 0</Vertex>
+					<Vertex>-1, 0.75, 0, 0, 0</Vertex>
+				</Triangle>
+			</Primitives>
+		</SceneObject>
+
+        <!-- back wall -->
+		<SceneObject>
+			<Transform>
+				<Position>0, 0.75, 1</Position>
+				<Rotation>180, 0, 0</Rotation>
+				<Scale>1</Scale>
+			</Transform>
+			<Material>M_CookTorrance_Tile</Material>
+			<Primitives>
+				<Triangle>
+					<Vertex>-1, -0.75, 0, 0, 1</Vertex>
+					<Vertex>1, -0.75, 0, 1, 1</Vertex>
+					<Vertex>1, 0.75, 0, 1, 0</Vertex>
+				</Triangle>
+				<Triangle>
+					<Vertex>-1, -0.75, 0, 0, 1</Vertex>
+					<Vertex>1, 0.75, 0, 1, 0</Vertex>
+					<Vertex>-1, 0.75, 0, 0, 0</Vertex>
+				</Triangle>
+			</Primitives>
+		</SceneObject>
+
+	</SceneObjects>
+	
+	 <Lights>
+		<!-- Point light at the open (front) side of the Cornell box -->
+		<PointLight>
+			<Position>0, 0.75, -0.95</Position>
+			<Intensity>1, 1, 1</Intensity>
+			<Attenuations>1, 0, 0</Attenuations>
+		</PointLight>
+	 </Lights>
+</Scene>
+
