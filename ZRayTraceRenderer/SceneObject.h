@@ -5,6 +5,7 @@
 #include "Ray.h"
 #include "Primitive.h"
 #include "Material.h"
+#include "MemoryPool.h"
 
 class Primitive;
 
@@ -24,7 +25,9 @@ public:
 	template<typename T, typename ...Args>
 	T* CreatePrimitive(Args&&... args)
 	{
-		T* primitive = new T(this, std::forward<Args>(args)...);
+		void* mem = MemoryPool::GetInstance().Allocate(sizeof(T));
+
+		T* primitive = new (mem) T(this, std::forward<Args>(args)...);
 		mPrimitives.push_back(primitive);
 		return primitive;
 	}

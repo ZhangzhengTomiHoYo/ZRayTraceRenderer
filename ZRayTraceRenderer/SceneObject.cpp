@@ -2,13 +2,13 @@
 
 SceneObject::~SceneObject()
 {
-	for (auto& primitive : mPrimitives)
-	{
-		if (primitive)
-		{
-			delete primitive;
-		}
-	}
+	//for (auto& primitive : mPrimitives)
+	//{
+	//	if (primitive)
+	//	{
+	//		delete primitive;
+	//	}
+	//}
 }
 
 SceneObject::SceneObject(const Vector3f& position, const Vector3f& euler, float scale) : mEmissive(0)
