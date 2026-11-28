@@ -38,3 +38,27 @@ struct AABB
 	Vector3f min = Vector3f(FLT_MAX);
 	Vector3f max = Vector3f(-FLT_MAX);
 };
+
+inline bool RayAabbIntersect(const Ray& ray, const AABB& aabb)
+{
+	float mint = ray.mint;
+	float maxt = ray.maxt;
+
+	for (int i = 0; i < 3; i++)
+	{
+		if (fabs(ray.d[i] < 1e-10f))
+			continue;
+
+		float t0 = (aabb.min[i] - ray.o[i]) / ray.d[i];
+		float t1 = (aabb.max[i] - ray.o[i]) / ray.d[i];
+
+		if (t0 > t1)
+			std::swap(t0, t1);
+
+		mint = std::max(t0, ray.mint);
+		maxt = std::min(t1, ray.maxt);
+
+		if (mint > maxt)
+			return false;
+	}
+}
