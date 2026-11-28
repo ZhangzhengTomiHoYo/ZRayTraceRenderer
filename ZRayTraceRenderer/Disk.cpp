@@ -63,3 +63,25 @@ void Disk::Sample(Vector3f& p, Vector3f& normal, float& pdf) const
 	pdf = 1.0f / (PI * mRadius * mRadius);
 }
 
+AABB Disk::GetBoundingBox() const
+{
+	// 圆盘位于局部空间 z=0 的平面上 取外接正方形的四个点变换到世界空间
+	const float r = mRadius;
+	Vector3f corners[4] = {
+		{-r, -r, 0}, {-r, r, 0}, {r, r, 0}, {r, -r, 0}
+	};
+
+	Matrix4x4 localToWorld = m_pSceneObejct->GetObejctToWorld();
+
+	AABB aabb;
+
+	for (const Vector3f& c : corners)
+	{
+		Vector3f w = Vector3f(localToWorld * Vector4f(c, 1.0f));
+		aabb.min = glm::min(aabb.min, w);
+		aabb.max = glm::max(aabb.max, w);
+	}
+
+	return aabb;
+}
+

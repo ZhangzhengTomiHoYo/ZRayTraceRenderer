@@ -48,6 +48,18 @@ void SceneObject::Sample(Vector3f& p, Vector3f& normal, float& pdf)
 	pdf /= mPrimitives.size();
 }
 
+AABB SceneObject::GetBoundingBox() const
+{
+	AABB aabb;
+	for (const Primitive* pPrimitive : mPrimitives)
+	{
+		AABB bounds = pPrimitive->GetBoundingBox();
+		aabb.min = glm::min(aabb.min, bounds.min);
+		aabb.max = glm::max(aabb.max, bounds.max);
+	}
+	return aabb;
+}
+
 //void SceneObject::AddPrimitives(Primitive* primitive)
 //{
 //	mPrimitives.push_back(primitive);

@@ -42,6 +42,19 @@ Texture* Scene::GetOrCreateTexture(const std::string& filePath)
 	return pTexture;
 }
 
+AABB Scene::GetBoundingBox() const
+{
+    AABB aabb;
+    for (SceneObject* pSceneObject : mSceneObjects)
+    {
+        AABB objectBounds = pSceneObject->GetBoundingBox();
+        aabb.min = glm::min(aabb.min, objectBounds.min);
+        aabb.max = glm::max(aabb.max, objectBounds.max);
+    }
+
+    return aabb;
+}
+
 SceneObject* Scene::Intersect(Ray& ray, Intersection& isect)
 {
     SceneObject* pHitObject = nullptr;

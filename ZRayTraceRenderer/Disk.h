@@ -7,6 +7,8 @@ public:
 	Disk(SceneObject* pSceneObject, float radius);
 	virtual bool Intersect(Ray& ray, Intersection& isect) const override;
 	virtual void Sample(Vector3f& p, Vector3f& normal, float& pdf) const override;
+	virtual AABB GetBoundingBox() const;
+
 private:
 	float mRadius;
 	float uv;

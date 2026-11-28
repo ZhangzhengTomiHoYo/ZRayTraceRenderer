@@ -8,6 +8,8 @@ public:
 	Triangle(SceneObject* pSceneObject, const Vector3f positions[], const Vector2f uvs[], const Vector3f normals[]);
 	virtual bool Intersect(Ray& ray, Intersection& isect) const override;
 	virtual void Sample(Vector3f& p, Vector3f& normal, float& pdf) const override;
+	virtual AABB GetBoundingBox() const override;
+
 private:
 	Vector3f mPositions[3];
 	Vector3f mNormals[3];   // 三角形顶点法线

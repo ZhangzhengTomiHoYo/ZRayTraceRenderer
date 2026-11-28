@@ -32,3 +32,9 @@ struct Intersection
 	Vector2f uv;       // 交点处的uv
 	float t;           // 射线参数t，即射线原点到交点的距离
 };
+
+struct AABB
+{
+	Vector3f min = Vector3f(FLT_MAX);
+	Vector3f max = Vector3f(-FLT_MAX);
+};

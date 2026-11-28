@@ -72,3 +72,24 @@ void Sphere::Sample(Vector3f& p, Vector3f& normal, float& pdf) const
 	// GetObejctToWorld 如果带缩放 这里会有点麻烦
 	pdf = 1.0f / (4.0f * PI * mRadius * mRadius);
 }
+
+AABB Sphere::GetBoundingBox() const
+{
+	const float r = mRadius;
+	Vector3f corners[8] = {
+		{-r, -r, -r}, {r, -r, -r}, {r, -r, r}, {-r, -r, r},
+		{-r, r, -r}, {r, r, -r}, {r, r, r}, {-r, r, r}
+	};
+
+	Matrix4x4 localToWorld = m_pSceneObejct->GetObejctToWorld();
+
+	AABB aabb;
+	for (const Vector3f& c : corners)
+	{
+		Vector3f w = Vector3f(localToWorld * Vector4f(c, 1.0f));
+		aabb.min = glm::min(aabb.min, w);
+		aabb.max = glm::max(aabb.max, w);
+	}
+
+	return aabb;
+}

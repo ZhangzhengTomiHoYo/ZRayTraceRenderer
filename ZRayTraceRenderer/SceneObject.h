@@ -40,6 +40,8 @@ public:
 
 	void Sample(Vector3f& p, Vector3f& normal, float& pdf);
 
+	AABB GetBoundingBox() const;
+
 private:
 	Matrix4x4 mObjectToWorld;
 	Matrix4x4 mWorldToObject;

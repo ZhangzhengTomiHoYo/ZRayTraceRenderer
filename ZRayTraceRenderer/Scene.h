@@ -43,6 +43,8 @@ public:
 	const std::vector<Light*>& GetLights() const { return mLights; }
 	const std::map<std::string, Material*>& GetMaterials() const { return mMatrials; }
 
+	AABB GetBoundingBox() const;
+
 private:
 	Camera mCamera;
 	std::vector<SceneObject*> mSceneObjects;
