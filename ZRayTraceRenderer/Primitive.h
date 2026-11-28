@@ -13,6 +13,8 @@ public:
 	virtual void Sample(Vector3f& p, Vector3f& normal, float& pdf) const = 0;
 	virtual AABB GetBoundingBox() const = 0;
 
+	SceneObject* GetSceneObject() const { return m_pSceneObejct; }
+
 protected:
 	SceneObject* m_pSceneObejct = nullptr;
 };

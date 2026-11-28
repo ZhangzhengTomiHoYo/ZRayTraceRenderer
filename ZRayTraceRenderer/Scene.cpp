@@ -65,14 +65,26 @@ void Scene::BuildOctree()
 SceneObject* Scene::Intersect(Ray& ray, Intersection& isect)
 {
     SceneObject* pHitObject = nullptr;
-    for (const auto& pSceneObject : mSceneObjects)
+    if (mOctree)
     {
-        if (pSceneObject->Intersect(ray, isect))
+        Primitive* pHitPrimitive = mOctree->RayIntersect(ray, isect);
+        if (pHitPrimitive)
         {
-            ray.maxt = isect.t;
-            pHitObject = pSceneObject;
+            pHitObject = pHitPrimitive->GetSceneObject();
         }
     }
+    else 
+    {
+        for (const auto& pSceneObject : mSceneObjects)
+        {
+            if (pSceneObject->Intersect(ray, isect))
+            {
+                ray.maxt = isect.t;
+                pHitObject = pSceneObject;
+            }
+        }
+    }
+
     return pHitObject;
 }
 

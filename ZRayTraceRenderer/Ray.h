@@ -46,7 +46,7 @@ inline bool RayAabbIntersect(const Ray& ray, const AABB& aabb)
 
 	for (int i = 0; i < 3; i++)
 	{
-		if (fabs(ray.d[i] < 1e-10f))
+		if (fabs(ray.d[i]) < 1e-10f)
 			continue;
 
 		float t0 = (aabb.min[i] - ray.o[i]) / ray.d[i];
