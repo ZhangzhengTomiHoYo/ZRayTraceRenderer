@@ -55,10 +55,11 @@ inline bool RayAabbIntersect(const Ray& ray, const AABB& aabb)
 		if (t0 > t1)
 			std::swap(t0, t1);
 
-		mint = std::max(t0, ray.mint);
-		maxt = std::min(t1, ray.maxt);
+		mint = std::max(t0, mint);
+		maxt = std::min(t1, maxt);
 
 		if (mint > maxt)
 			return false;
 	}
+	return true;
 }
