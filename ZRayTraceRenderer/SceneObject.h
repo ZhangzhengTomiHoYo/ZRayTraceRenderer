@@ -42,6 +42,8 @@ public:
 
 	AABB GetBoundingBox() const;
 
+	const std::vector<Primitive*>& GetPrimitives() { return mPrimitives; }
+
 private:
 	Matrix4x4 mObjectToWorld;
 	Matrix4x4 mWorldToObject;

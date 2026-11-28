@@ -45,6 +45,8 @@ public:
 
 	AABB GetBoundingBox() const;
 
+	const std::vector<SceneObject*>& GetSceneObjects() { return mSceneObjects; }
+
 private:
 	Camera mCamera;
 	std::vector<SceneObject*> mSceneObjects;
