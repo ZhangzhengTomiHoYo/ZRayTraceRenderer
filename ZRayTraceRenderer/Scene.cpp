@@ -1,5 +1,7 @@
 #include "Scene.h"
 
+#include "Octree.h"
+
 Scene::~Scene()
 {
     for (auto& obj : mSceneObjects)
@@ -53,6 +55,11 @@ AABB Scene::GetBoundingBox() const
     }
 
     return aabb;
+}
+
+void Scene::BuildOctree()
+{
+    mOctree = new Octree(this);
 }
 
 SceneObject* Scene::Intersect(Ray& ray, Intersection& isect)

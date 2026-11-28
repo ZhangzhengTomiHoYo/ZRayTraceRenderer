@@ -9,6 +9,8 @@
 #include "Material.h"
 #include "Texture.h"
 
+class Octree;
+
 class Scene
 {
 public:
@@ -47,11 +49,15 @@ public:
 
 	const std::vector<SceneObject*>& GetSceneObjects() { return mSceneObjects; }
 
+	void BuildOctree();
+
 private:
 	Camera mCamera;
 	std::vector<SceneObject*> mSceneObjects;
 	std::vector<Light*> mLights;
 	std::map<std::string, Material*> mMatrials;
 	std::map<std::string, Texture*> mTextures;
+	
+	Octree* mOctree = nullptr;
 };
 

@@ -8,6 +8,8 @@
 #include "Triangle.h"
 #include "Scene.h"
 
+#include "Octree.h"
+
 class Renderer
 {
 public:
