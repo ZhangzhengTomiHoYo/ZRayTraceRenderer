@@ -35,7 +35,7 @@ void Octree::AddPrimitiveToNode(Node* pNode, Primitive* pPrimitive, int depth)
 	}
 	AABB primitiveAabb = pPrimitive->GetBoundingBox();
 	Vector3f nodeSize = pNode->aabb.max - pNode->aabb.min;
-	Vector3f nodeCenter = (pNode->aabb.min + pNode->aabb.min) * 0.5f;
+	Vector3f nodeCenter = (pNode->aabb.min + pNode->aabb.max) * 0.5f;
 
 	int i = -1; // -1表示压线
 	if (primitiveAabb.max.x <= nodeCenter.x)
@@ -44,15 +44,15 @@ void Octree::AddPrimitiveToNode(Node* pNode, Primitive* pPrimitive, int depth)
 		i = 1; // x分量上 位于中心右侧
 
 	int j = -1; // -1表示压线
-	if (primitiveAabb.max.x <= nodeCenter.x)
+	if (primitiveAabb.max.y <= nodeCenter.y)
 		j = 0; // j分量上 位于中心的左侧
-	else if (primitiveAabb.min.x >= nodeCenter.x)
+	else if (primitiveAabb.min.y >= nodeCenter.y)
 		j = 1; // j分量上 位于中心右侧
 
 	int k = -1; // -1表示压线
-	if (primitiveAabb.max.x <= nodeCenter.x)
+	if (primitiveAabb.max.z <= nodeCenter.z)
 		k = 0; // k分量上 位于中心的左侧
-	else if (primitiveAabb.min.x >= nodeCenter.x)
+	else if (primitiveAabb.min.z >= nodeCenter.z)
 		k = 1; // k分量上 位于中心右侧
 
 	if (i == -1 || j == -1 || k == -1)
@@ -114,6 +114,7 @@ Primitive* Octree::RayNodeIntersect(Node* pNode, Ray ray, Intersection& isect)
 			if (pPrimitive)
 			{
 				pResultPrimitive = pPrimitive;
+				ray.maxt = isect.t;
 			}
 		}
 	}
