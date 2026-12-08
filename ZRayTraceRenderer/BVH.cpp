@@ -1,4 +1,5 @@
 #include "BVH.h"
+#include "MemoryPool.h"
 
 static const int MaxPrimitivePerNode = 3;
 
@@ -13,6 +14,11 @@ BVH::BVH(Scene* pScene)
 	mRootNode = BuildNode(0, mPrimitives.size());
 }
 
+BVH::~BVH()
+{
+	ReleaseNode(mRootNode);
+}
+
 Primitive* BVH::RayIntersect(Ray ray, Intersection& isect) const
 {
 	return RayNodeIntersect(mRootNode, ray, isect);
@@ -20,7 +26,8 @@ Primitive* BVH::RayIntersect(Ray ray, Intersection& isect) const
 
 BVH::Node* BVH::BuildNode(int start, int count)
 {
-	Node* pNode = new Node();
+	void* mem = MemoryPool::GetInstance().Allocate(sizeof(Node));
+	Node* pNode = new (mem) Node();
 	pNode->start = start;
 	pNode->count = count;
 	pNode->aabb = ComputePrimitivesBounds(start, count);
@@ -101,6 +108,18 @@ Primitive* BVH::RayNodeIntersect(Node* pNode, Ray& ray, Intersection& isect) con
 		return pRightHit;  // 同上 若代码写在后面的相交了 那一定是更近的
 
 	return pLeftHit;
+}
+
+void BVH::ReleaseNode(Node* pNode)
+{
+	if (pNode->pLeftChild)
+		ReleaseNode(pNode->pLeftChild);
+
+	if (pNode->pRightChild)
+		ReleaseNode(pNode->pRightChild);
+
+	//delete pNode;
+	pNode->~Node();  // 从内存池分配的内存 所以使用析构 虽然Node也没什么好析构 但保持好的编码习惯
 }
 
 

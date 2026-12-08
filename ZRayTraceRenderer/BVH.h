@@ -20,12 +20,15 @@ class BVH
 
 public:
 	BVH(Scene* pScene);
+	~BVH();
 	Primitive* RayIntersect(Ray ray, Intersection& isect) const;
 
 private:
 	Node* BuildNode(int start, int end);
 	AABB ComputePrimitivesBounds(int start, int count) const;
 	Primitive* RayNodeIntersect(Node* pNode, Ray& ray, Intersection& isect) const;
+
+	static void ReleaseNode(Node* pNode);
 
 private:
 	Node* mRootNode = nullptr;
