@@ -10,6 +10,7 @@
 #include "Texture.h"
 
 class Octree;
+class BVH;
 
 class Scene
 {
@@ -50,6 +51,7 @@ public:
 	const std::vector<SceneObject*>& GetSceneObjects() { return mSceneObjects; }
 
 	void BuildOctree();
+	void BuildBVH();
 
 private:
 	Camera mCamera;
@@ -59,5 +61,6 @@ private:
 	std::map<std::string, Texture*> mTextures;
 	
 	Octree* mOctree = nullptr;
+	BVH* mBVH = nullptr;
 };
 

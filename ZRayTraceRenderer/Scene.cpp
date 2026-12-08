@@ -1,6 +1,7 @@
 #include "Scene.h"
 
 #include "Octree.h"
+#include "BVH.h"
 
 Scene::~Scene()
 {
@@ -66,12 +67,25 @@ void Scene::BuildOctree()
     mOctree = new Octree(this);
 }
 
+void Scene::BuildBVH()
+{
+    mBVH = new BVH(this);
+}
+
 SceneObject* Scene::Intersect(Ray& ray, Intersection& isect)
 {
     SceneObject* pHitObject = nullptr;
     if (mOctree)
     {
         Primitive* pHitPrimitive = mOctree->RayIntersect(ray, isect);
+        if (pHitPrimitive)
+        {
+            pHitObject = pHitPrimitive->GetSceneObject();
+        }
+    }
+    else if (mBVH)
+    {
+        Primitive* pHitPrimitive = mBVH->RayIntersect(ray, isect);
         if (pHitPrimitive)
         {
             pHitObject = pHitPrimitive->GetSceneObject();

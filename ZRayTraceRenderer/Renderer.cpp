@@ -18,7 +18,8 @@ Renderer::Renderer(const char* filename, int minDepth, int maxDepth, int width, 
     {
         throw std::runtime_error("Failed to load scene data!");
     }
-    mScene->BuildOctree();
+    //mScene->BuildOctree();
+    mScene->BuildBVH();
 };
 
 Renderer::~Renderer() 
