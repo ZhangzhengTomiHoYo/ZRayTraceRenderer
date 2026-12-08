@@ -15,6 +15,8 @@ public:
 
 	SceneObject* GetSceneObject() const { return m_pSceneObejct; }
 
+	Primitive* Next;
+
 protected:
 	SceneObject* m_pSceneObejct = nullptr;
 };

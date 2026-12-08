@@ -4,6 +4,10 @@
 
 Scene::~Scene()
 {
+    if (mOctree)
+    {
+        delete mOctree;
+    }
     for (auto& obj : mSceneObjects)
     {
         delete obj;

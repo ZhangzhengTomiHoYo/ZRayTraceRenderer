@@ -5,7 +5,8 @@ static constexpr int MaxOctreeDepth = 15;
 Octree::Octree(Scene* pScene)
 {
 	AABB sceneBoundingBox = pScene->GetBoundingBox();
-	mRootNode = new Node(sceneBoundingBox);
+	void* mem = MemoryPool::GetInstance().Allocate(sizeof(Node));
+	mRootNode = new (mem) Node(sceneBoundingBox);
 
 	for (SceneObject* pSceneObject : pScene->GetSceneObjects())
 	{
@@ -30,7 +31,9 @@ void Octree::AddPrimitiveToNode(Node* pNode, Primitive* pPrimitive, int depth)
 {
 	if (depth >= MaxOctreeDepth)
 	{
-		pNode->primitives.push_back(pPrimitive);
+		//pNode->primitives.push_back(pPrimitive);
+		pPrimitive->Next = pNode->head;
+		pNode->head = pPrimitive;
 		return;
 	}
 	AABB primitiveAabb = pPrimitive->GetBoundingBox();
@@ -57,7 +60,9 @@ void Octree::AddPrimitiveToNode(Node* pNode, Primitive* pPrimitive, int depth)
 
 	if (i == -1 || j == -1 || k == -1)
 	{
-		pNode->primitives.push_back(pPrimitive);
+		//pNode->primitives.push_back(pPrimitive);
+		pPrimitive->Next = pNode->head;
+		pNode->head = pPrimitive;
 		return;
 	}
 
@@ -68,7 +73,8 @@ void Octree::AddPrimitiveToNode(Node* pNode, Primitive* pPrimitive, int depth)
 		AABB childAABB;
 		childAABB.min = pNode->aabb.min + Vector3f(i, j, k) * nodeSize * 0.5f;
 		childAABB.max = childAABB.min + nodeSize * 0.5f;
-		pNode->children[childIndex] = new Node(childAABB);
+		void* mem = MemoryPool::GetInstance().Allocate(sizeof(Node));
+		pNode->children[childIndex] = new (mem) Node(childAABB);
 	}
 
 	AddPrimitiveToNode(pNode->children[childIndex], pPrimitive, depth+1);
@@ -84,7 +90,8 @@ void Octree::ReleaseNode(Node* pNode)
 		}
 	}
 
-	delete pNode;
+	//delete pNode;
+	pNode->~Node();
 }
 
 Primitive* Octree::RayNodeIntersect(Node* pNode, Ray ray, Intersection& isect)
@@ -95,7 +102,9 @@ Primitive* Octree::RayNodeIntersect(Node* pNode, Ray ray, Intersection& isect)
 	}
 
 	Primitive* pResultPrimitive = nullptr;
-	for (Primitive* pPrimitive : pNode->primitives)
+
+	Primitive* pPrimitive = pNode->head;
+	while (pPrimitive)
 	{
 		Ray r = ray;
 		if (pPrimitive->Intersect(r, isect))
@@ -103,6 +112,7 @@ Primitive* Octree::RayNodeIntersect(Node* pNode, Ray ray, Intersection& isect)
 			pResultPrimitive = pPrimitive;
 			ray.maxt = isect.t;
 		}
+		pPrimitive = pPrimitive->Next;
 	}
 
 	for (int i = 0; i < 8; i++)

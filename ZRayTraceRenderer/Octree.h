@@ -9,7 +9,8 @@ class Octree
 	{
 		AABB aabb;
 
-		std::vector<Primitive*> primitives;
+		//std::vector<Primitive*> primitives;
+		Primitive* head = nullptr;
 
 		Node* children[8] = { nullptr };
 
