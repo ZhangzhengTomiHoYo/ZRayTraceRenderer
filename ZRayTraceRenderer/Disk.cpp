@@ -85,3 +85,8 @@ AABB Disk::GetBoundingBox() const
 	return aabb;
 }
 
+Vector3f Disk::GetCenter() const
+{
+	return Vector3f(m_pSceneObejct->GetObejctToWorld() * Vector4f(0, 0, 0, 1));
+}
+

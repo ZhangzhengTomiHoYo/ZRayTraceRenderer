@@ -10,6 +10,8 @@ public:
 	virtual void Sample(Vector3f& p, Vector3f& normal, float& pdf) const override;
 	virtual AABB GetBoundingBox() const override;
 
+	virtual Vector3f GetCenter() const override;
+
 private:
 	Vector3f mPositions[3];
 	Vector3f mNormals[3];   // 三角形顶点法线

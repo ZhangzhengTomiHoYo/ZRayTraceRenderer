@@ -15,6 +15,8 @@ public:
 
 	SceneObject* GetSceneObject() const { return m_pSceneObejct; }
 
+	virtual Vector3f GetCenter() const = 0;
+
 	Primitive* Next;
 
 protected:

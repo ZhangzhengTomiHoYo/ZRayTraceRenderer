@@ -115,3 +115,8 @@ AABB Triangle::GetBoundingBox() const
 
 	return aabb;
 }
+
+Vector3f Triangle::GetCenter() const
+{
+	return (mPositions[0] + mPositions[1] + mPositions[2]) / 3.0f;
+}
