@@ -3,7 +3,7 @@
 
 static const int MaxPrimitivePerNode = 3;
 
-BVH::BVH(Scene* pScene)
+BVH::BVH(Scene* pScene, SplitMethod splitMethod)
 {
 	for (SceneObject* pSceneObject : pScene->GetSceneObjects())
 	{
@@ -12,6 +12,7 @@ BVH::BVH(Scene* pScene)
 	}
 
 	mRootNode = BuildNode(0, mPrimitives.size());
+	mSplitMethod = splitMethod;
 }
 
 BVH::~BVH()
@@ -46,16 +47,44 @@ BVH::Node* BVH::BuildNode(int start, int count)
 	if (aabbSize.z > aabbSize.y)
 		axis = 2;
 
-	// Partition/分区算法 快排思想
-	int leftCount = count / 2;
-	std::nth_element(mPrimitives.begin() + start, mPrimitives.begin() + start + leftCount, mPrimitives.begin() + start + count,
-		[axis](const Primitive* p1, const Primitive* p2) {
-			Vector3f c1 = p1->GetCenter();
-			Vector3f c2 = p2->GetCenter();
-			return c1[axis] < c2[axis];
-		});
-	pNode->pLeftChild = BuildNode(start, leftCount);
-	pNode->pRightChild = BuildNode(start + leftCount, count - leftCount);
+	if (mSplitMethod == SplitMethod::SplitMethod_Middle)
+	{
+		// 中点划分
+		float middle = (pNode->aabb.max[axis] + pNode->aabb.min[axis]) * .5f;
+		auto split = std::partition(mPrimitives.begin() + start, mPrimitives.begin() + start + count,
+			[axis, middle](const Primitive* p) {
+				float center = p->GetCenter()[axis];
+				return center < middle;
+			});
+		int leftCount = split - (mPrimitives.begin() + start);
+		int rightCount = count - leftCount;
+
+		if (leftCount > 0 && rightCount > 0)
+		{
+			pNode->pLeftChild = BuildNode(start, leftCount);
+			pNode->pRightChild = BuildNode(start + leftCount, rightCount);
+			return pNode;
+		}
+
+		//if (leftCount == 0 || rightCount == 0)
+		//{
+		//	// 退化成S plitMethod_EqualCount  将下方if注释掉即可
+		//}
+	}
+
+	//if (mSplitMethod == SplitMethod::SplitMethod_EqualCount)
+	{
+		// Partition/分区算法 快排思想
+		int leftCount = count / 2;
+		std::nth_element(mPrimitives.begin() + start, mPrimitives.begin() + start + leftCount, mPrimitives.begin() + start + count,
+			[axis](const Primitive* p1, const Primitive* p2) {
+				Vector3f c1 = p1->GetCenter();
+				Vector3f c2 = p2->GetCenter();
+				return c1[axis] < c2[axis];
+			});
+		pNode->pLeftChild = BuildNode(start, leftCount);
+		pNode->pRightChild = BuildNode(start + leftCount, count - leftCount);
+	}
 
 	return pNode;
 }

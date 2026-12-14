@@ -7,6 +7,13 @@
 
 class BVH
 {
+public:
+	enum SplitMethod
+	{
+		SplitMethod_Middle,
+		SplitMethod_EqualCount
+	};
+
 	struct Node
 	{
 		AABB aabb;
@@ -19,7 +26,7 @@ class BVH
 	};
 
 public:
-	BVH(Scene* pScene);
+	BVH(Scene* pScene, SplitMethod splitMethod);
 	~BVH();
 	Primitive* RayIntersect(Ray ray, Intersection& isect) const;
 
@@ -33,5 +40,6 @@ private:
 private:
 	Node* mRootNode = nullptr;
 	std::vector<Primitive*> mPrimitives;
+	SplitMethod mSplitMethod;
 };
 

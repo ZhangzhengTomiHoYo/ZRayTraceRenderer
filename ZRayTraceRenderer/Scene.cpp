@@ -69,7 +69,7 @@ void Scene::BuildOctree()
 
 void Scene::BuildBVH()
 {
-    mBVH = new BVH(this);
+    mBVH = new BVH(this, BVH::SplitMethod::SplitMethod_Middle);
 }
 
 SceneObject* Scene::Intersect(Ray& ray, Intersection& isect)
